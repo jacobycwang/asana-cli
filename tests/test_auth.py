@@ -53,7 +53,7 @@ def test_status_reports_user_and_never_the_token(token, monkeypatch):
     assert result.exit_code == 0, result.output
     out = json.loads(result.stdout)
     assert out["token_source"] == "env:ASANA_ACCESS_TOKEN"
-    assert out["token_kind"] == "personal_access_token"
+    assert out["token_kind"] == "unknown"
     assert out["user"] == {"gid": "9", "name": "Bot", "email": "b@x"}
     assert out["default_workspace"] == "555"
     assert TOKEN not in result.output
@@ -88,7 +88,7 @@ def test_plain_401_is_a_normal_api_error(token):
 
 
 def test_token_kind():
-    assert token_kind(TOKEN) == "personal_access_token"
+    assert token_kind("1/1200:abcdef") == "personal_access_token"
     assert token_kind("2/1200/1300:abcdef") == "personal_access_token"
     assert token_kind("aaa.bbb.ccc") == "oauth_access_token"
     assert token_kind("something") == "unknown"
